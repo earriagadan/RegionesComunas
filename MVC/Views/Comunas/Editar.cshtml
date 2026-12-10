@@ -1,0 +1,56 @@
+@model ComunaEditarViewModel
+@{
+    ViewData["Title"] = $"Editar {Model.Comuna}";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Regiones" asp-action="Index">Regiones</a></li>
+        <li class="breadcrumb-item"><a asp-action="Index" asp-route-idRegion="@Model.IdRegion">@Model.Region</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Comuna</li>
+    </ol>
+</nav>
+
+<h1 class="h3 mb-3">Editar comuna</h1>
+
+<div class="card" style="max-width: 40rem">
+    <div class="card-body">
+        <dl class="row mb-4">
+            <dt class="col-sm-4">Región</dt>
+            <dd class="col-sm-8">@Model.Region</dd>
+            <dt class="col-sm-4">Comuna</dt>
+            <dd class="col-sm-8">@Model.Comuna</dd>
+        </dl>
+
+        @* El form tag helper agrega el token antiforgery (__RequestVerificationToken). *@
+        <form asp-action="Editar" asp-route-idRegion="@Model.IdRegion" asp-route-idComuna="@Model.IdComuna" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Superficie" class="form-label"></label>
+                @* step="any" y sin min: los límites y decimales los validan las reglas del modelo (mensajes en español). *@
+                <input asp-for="Superficie" type="number" step="any" class="form-control" />
+                <span asp-validation-for="Superficie" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Poblacion" class="form-label"></label>
+                <input asp-for="Poblacion" type="number" step="1" class="form-control" />
+                <span asp-validation-for="Poblacion" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Densidad" class="form-label"></label>
+                <input asp-for="Densidad" type="number" step="any" class="form-control" />
+                <span asp-validation-for="Densidad" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a class="btn btn-outline-secondary" asp-action="Index" asp-route-idRegion="@Model.IdRegion">Volver al listado</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

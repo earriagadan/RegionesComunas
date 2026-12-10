@@ -1,0 +1,38 @@
+@model IReadOnlyList<RegionModel>
+@{
+    ViewData["Title"] = "Regiones";
+}
+
+<h1 class="h3 mb-3">Regiones</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No hay regiones registradas.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col" class="text-end" style="width: 6rem">ID</th>
+                    <th scope="col">Región</th>
+                    <th scope="col" class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var region in Model)
+                {
+                    <tr>
+                        <td class="text-end">@region.IdRegion</td>
+                        <td>@region.Region</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-primary"
+                               asp-controller="Comunas" asp-action="Index" asp-route-idRegion="@region.IdRegion">Ver comunas</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

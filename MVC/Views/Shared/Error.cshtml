@@ -1,0 +1,16 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="alert alert-danger">
+    <h1 class="h4">Ocurrió un error al procesar la solicitud.</h1>
+    <p class="mb-0">Intente nuevamente en unos momentos. Si el problema persiste, informe el código de seguimiento.</p>
+</div>
+
+@if (Model.ShowRequestId)
+{
+    <p><strong>Código de seguimiento:</strong> <code>@Model.RequestId</code></p>
+}
+
+<a class="btn btn-outline-primary" asp-controller="Regiones" asp-action="Index">Volver a regiones</a>

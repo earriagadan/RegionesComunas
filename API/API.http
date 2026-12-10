@@ -1,0 +1,41 @@
+@API_HostAddress = https://localhost:7126
+# Reemplazar por el valor de ApiKey:Key (dotnet user-secrets list --project API). No versionar la clave real.
+@ApiKey = REEMPLAZAR_POR_API_KEY
+
+GET {{API_HostAddress}}/region
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+GET {{API_HostAddress}}/region/1
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+GET {{API_HostAddress}}/region/1/comuna
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+GET {{API_HostAddress}}/region/1/comuna/1
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+POST {{API_HostAddress}}/region/1/comuna
+Content-Type: application/json
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+{
+  "idComuna": 1,
+  "superficie": 4799.40,
+  "poblacion": 221364,
+  "densidad": 46.12
+}
+
+###
