@@ -40,6 +40,13 @@ sqlcmd -S "(localdb)\MSSQLLocalDB" -E -f 65001 -i Database\04_Seguridad.sql -v A
 
 Los scripts son idempotentes: se pueden volver a ejecutar sin duplicar datos ni perder permisos.
 
+Opcional, demostración de `MERGE` (no forma parte de la instalación). `05_DemoMerge.sql` actualiza 2 comunas e inserta 2 nuevas en una sola instrucción y muestra con `OUTPUT $action` qué hizo con cada fila. `06_DemoMerge_Revertir.sql` deja los datos como estaban usando las ramas `UPDATE` y `DELETE` de un `MERGE`.
+
+```powershell
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -f 65001 -i Database\05_DemoMerge.sql
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -f 65001 -i Database\06_DemoMerge_Revertir.sql
+```
+
 ### 2. Secretos
 
 Los secretos no se guardan en `appsettings.json`. En desarrollo se configuran con User Secrets y en otros ambientes con variables de entorno.
